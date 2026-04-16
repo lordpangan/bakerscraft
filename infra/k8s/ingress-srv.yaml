@@ -1,4 +1,4 @@
-apiVersion: extensions/v1beta1
+apiVersion: networking.k8s.io/v1
 kind: Ingress
 metadata:
   name: ingress-service
@@ -11,22 +11,37 @@ spec:
       http:
         paths:
           - path: /api/payments/(.*)
+            pathType: ImplementationSpecific
             backend:
-              serviceName: payments-svc
-              servicePort: 3000
+              service:
+                name: payments-svc
+                port:
+                  number: 3000
           - path: /api/users/(.*)
+            pathType: ImplementationSpecific
             backend:
-              serviceName: auth-svc
-              servicePort: 3000
+              service:
+                name: auth-svc
+                port:
+                  number: 3000
           - path: /api/products/(.*)
+            pathType: ImplementationSpecific
             backend:
-              serviceName: products-svc
-              servicePort: 3000
+              service:
+                name: products-svc
+                port:
+                  number: 3000
           - path: /api/orders/(.*)
+            pathType: ImplementationSpecific
             backend:
-              serviceName: orders-svc
-              servicePort: 3000
+              service:
+                name: orders-svc
+                port:
+                  number: 3000
           - path: /?(.*)
+            pathType: ImplementationSpecific
             backend:
-              serviceName: client-svc
-              servicePort: 3000
+              service:
+                name: client-svc
+                port:
+                  number: 3000

@@ -1,15 +1,16 @@
 import 'bootstrap/dist/css/bootstrap.css';
 import buildClient from '../api/build-client';
 import Header from '../component/header';
+import { CartProvider } from '../context/cart-context';
 
 const AppComponent = ({ Component, pageProps, currentUser }) => {
   return (
-    <div>
+    <CartProvider>
       <Header currentUser={currentUser} />
       <div className="container">
         <Component currentUser={currentUser} {...pageProps} />
       </div>
-    </div>
+    </CartProvider>
   );
 };
 
